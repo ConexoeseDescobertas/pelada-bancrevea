@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelada do BANCREVEA | Sábado</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div class="escudo" aria-label="Escudo BANCREVEA">
+        <span class="sigla">B</span>
+        <span class="haste">|</span>
+        <span class="sigla">C</span>
+      </div>
+      <div>
+        <p class="slogan">É mais que futebol, é nossa tradição!</p>
+        <h1>Pelada do BANCREVEA</h1>
+        <p class="subtitulo">Rio Branco - 1964 • Chegada até às <strong>15h</strong> • Início às <strong>17h</strong></p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="abas">
+    <button class="aba ativa" data-aba="presenca">1. Presença (10+1)</button>
+    <button class="aba" data-aba="times">2. Sortear Times</button>
+    <button class="aba" data-aba="placar">3. Placar & WhatsApp</button>
+  </nav>
+
+  <main class="container">
+    <!-- ABA 1: PRESENÇA -->
+    <section id="aba-presenca" class="painel ativo">
+      <div class="resumo-vagas">
+        <div class="card-kpi">
+          <span class="kpi-label">Linha</span>
+          <strong id="kpi-linha">0 / 20</strong>
+        </div>
+        <div class="card-kpi">
+          <span class="kpi-label">Goleiros</span>
+          <strong id="kpi-gol">0 / 2</strong>
+        </div>
+        <div class="card-kpi destaque">
+          <span class="kpi-label">Times completos</span>
+          <strong id="kpi-times">0</strong>
+        </div>
+      </div>
+
+      <form id="form-jogador" class="card form-grid">
+        <h2>Confirmar Presença</h2>
+        <div class="campo">
+          <label for="nome">Nome / Apelido</label>
+          <input type="text" id="nome" placeholder="Ex.: Isaac, Neto..." required />
+        </div>
+        <div class="campo">
+          <label for="tipo">Função</label>
+          <select id="tipo">
+            <option value="linha">Linha</option>
+            <option value="goleiro">Goleiro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="posicao">Posição (opcional)</label>
+          <select id="posicao">
+            <option value="Meio-campo">Meio-campo</option>
+            <option value="Zagueiro">Zagueiro</option>
+            <option value="Lateral">Lateral</option>
+            <option value="Atacante">Atacante</option>
+            <option value="Goleiro">Goleiro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="chegada">Previsão de Chegada</label>
+          <input type="time" id="chegada" value="15:00" />
+        </div>
+        <div class="campo-btn">
+          <button type="submit" class="btn-primario">+ Confirmar na Lista</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="cabecalho-card">
+          <h2>Lista de Confirmados (<span id="total-geral">0</span>)</h2>
+          <div class="acoes-lista">
+            <button id="btn-demo" type="button" class="btn-secundario">Preencher Teste (22)</button>
+            <button id="btn-limpar" type="button" class="btn-perigo">Limpar Lista</button>
+          </div>
+        </div>
+        <ul id="lista-jogadores" class="lista-jogadores"></ul>
+      </div>
+    </section>
+
+    <!-- ABA 2: SORTEADOR -->
+    <section id="aba-times" class="painel">
+      <div class="card">
+        <div class="cabecalho-card">
+          <div>
+            <h2>Sorteador Automático (10 na Linha + 1 no Gol)</h2>
+            <p class="ajuda">Divide automaticamente os goleiros e jogadores de linha entre os times.</p>
+          </div>
+          <div class="acoes-lista">
+            <select id="qtd-times" aria-label="Quantidade de times">
+              <option value="2">2 Times (22 jogadores)</option>
+              <option value="3">3 Times (33 jogadores)</option>
+            </select>
+            <button id="btn-sortear" type="button" class="btn-primario">Sortear Times</button>
+          </div>
+        </div>
+        <div id="resultado-times" class="grid-times"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: PLACAR & WHATSAPP -->
+    <section id="aba-placar" class="painel">
+      <div class="card">
+        <h2>Placar do Sábado</h2>
+        <div class="placar-box">
+          <div class="time-placar">
+            <span>Time A (Vermelho)</span>
+            <input type="number" id="gols-a" min="0" value="0" />
+          </div>
+          <span class="x-placar">X</span>
+          <div class="time-placar">
+            <span>Time B (Verde)</span>
+            <input type="number" id="gols-b" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="campo" style="margin-top: 16px;">
+          <label for="artilheiros">Artilheiros e destaques</label>
+          <textarea id="artilheiros" rows="3" placeholder="Ex.: João (2 gols), Carlos (1 gol)..."></textarea>
+        </div>
+
+        <button id="btn-gerar-zap" type="button" class="btn-primario" style="margin-top: 12px;">
+          Copiar Resumo para o WhatsApp
+        </button>
+        <pre id="preview-zap" class="preview-zap"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>AMIZADE • RESPEITO • UNIÃO • PAIXÃO</strong></p>
+    <p>Juntos somos mais fortes! • Clube BANCREVEA — Rio Branco/AC</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
