@@ -1,0 +1,376 @@
+:root {
+  --vermelho: #b71c1c;
+  --vermelho-escuro: #8b0000;
+  --verde: #1b6b2e;
+  --dourado: #d4a017;
+  --fundo: #f4f6f8;
+  --texto: #1f2937;
+  --branco: #ffffff;
+  --borda: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+.topo {
+  background: linear-gradient(135deg, var(--vermelho-escuro), var(--vermelho));
+  color: var(--branco);
+  padding: 20px 16px;
+  border-bottom: 4px solid var(--verde);
+}
+
+.topo-conteudo {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.escudo {
+  width: 64px;
+  height: 74px;
+  background: var(--branco);
+  color: var(--vermelho);
+  border: 3px solid var(--dourado);
+  border-radius: 8px 8px 28px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.escudo .haste {
+  margin: 0 2px;
+  color: var(--vermelho-escuro);
+}
+
+.slogan {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.topo h1 {
+  font-size: 24px;
+  margin: 2px 0;
+}
+
+.subtitulo {
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+.abas {
+  max-width: 960px;
+  margin: 16px auto 0;
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aba {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--branco);
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--texto);
+}
+
+.aba.ativa {
+  background: var(--verde);
+  color: var(--branco);
+  border-color: var(--verde);
+}
+
+.container {
+  max-width: 960px;
+  margin: 16px auto 32px;
+  padding: 0 16px;
+}
+
+.painel {
+  display: none;
+}
+
+.painel.ativo {
+  display: block;
+}
+
+.resumo-vagas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-kpi {
+  background: var(--branco);
+  padding: 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--vermelho);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.card-kpi.destaque {
+  border-left-color: var(--verde);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.card-kpi strong {
+  font-size: 22px;
+  color: var(--texto);
+}
+
+.card {
+  background: var(--branco);
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: var(--vermelho-escuro);
+}
+
+.ajuda {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.form-grid h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.campo label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.btn-primario,
+.btn-secundario,
+.btn-perigo {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primario {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.btn-primario:hover {
+  background: var(--vermelho-escuro);
+}
+
+.btn-secundario {
+  background: #e5e7eb;
+  color: var(--texto);
+}
+
+.btn-perigo {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cabecalho-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.acoes-lista {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lista-jogadores {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.item-jogador {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.badge-linha {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-gol {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.grid-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.card-time {
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card-time h3 {
+  padding: 10px 14px;
+  color: var(--branco);
+  font-size: 16px;
+}
+
+.time-0 h3 { background: var(--vermelho); }
+.time-1 h3 { background: var(--verde); }
+.time-2 h3 { background: #1f2937; }
+
+.card-time ul {
+  list-style: none;
+  padding: 10px 14px;
+}
+
+.card-time li {
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--borda);
+  font-size: 14px;
+}
+
+.placar-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+.time-placar {
+  text-align: center;
+}
+
+.time-placar span {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.time-placar input {
+  width: 78px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  padding: 8px;
+  border: 2px solid var(--vermelho);
+  border-radius: 8px;
+}
+
+.x-placar {
+  font-size: 24px;
+  font-weight: 900;
+  color: #6b7280;
+}
+
+.preview-zap {
+  margin-top: 12px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.rodape {
+  text-align: center;
+  padding: 20px 16px;
+  background: var(--vermelho-escuro);
+  color: var(--branco);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .resumo-vagas {
+    grid-template-columns: 1fr;
+  }
+  .topo-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+}
